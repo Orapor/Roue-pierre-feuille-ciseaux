@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Roue Pierre Feuille Ciseaux</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+    .wheel-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .wheel {
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      border: 8px solid white;
+      position: relative;
+      transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    .segment {
+      position: absolute;
+      width: 50%;
+      height: 50%;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0% 0%;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 60px;
+      color: white;
+      text-shadow: 2px 2px 6px black;
+    }
+    .seg-0 {
+      background-color: #3498db;
+      transform: rotate(0deg);
+    }
+    .seg-1 {
+      background-color: #2ecc71;
+      transform: rotate(120deg);
+    }
+    .seg-2 {
+      background-color: #e74c3c;
+      transform: rotate(240deg);
+    }
+    .arrow {
+      width: 0;
+      height: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-bottom: 35px solid yellow;
+      position: absolute;
+      top: calc(50% - 200px);
+      left: calc(50% - 25px);
+      z-index: 10;
+    }
+    #result-text {
+      position: absolute;
+      bottom: 30px;
+      font-size: 48px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 8px black;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+  </style>
+</head>
+<body>
+  <div class="arrow"></div>
+  <div class="wheel-container">
+    <div class="wheel" id="wheel">
+      <div class="segment seg-0">🪨</div>
+      <div class="segment seg-1">📄</div>
+      <div class="segment seg-2">✂</div>
+    </div>
+    <div id="result-text"></div>
+  </div>
+
+  <script>
+    function spinWheel() {
+      const wheel = document.getElementById("wheel");
+      const resultText = document.getElementById("result-text");
+      const choices = ["🪨 Pierre", "📄 Feuille", "✂ Ciseaux"];
+      const angles = [60, 180, 300];
+      const rand = Math.floor(Math.random() * 3);
+      const extraSpins = 5 * 360;
+      const finalAngle = extraSpins + angles[rand] + Math.floor(Math.random() * 15 - 7);
+      wheel.style.transform = "rotate(" + finalAngle + "deg)";
+
+      setTimeout(() => {
+        resultText.textContent = choices[rand];
+        resultText.style.opacity = 1;
+      }, 4000); // après la rotation
+
+      setTimeout(() => {
+        resultText.style.opacity = 0;
+      }, 6000); // disparaît ensuite
+    }
+
+    // Démarre après 3 secondes
+    window.onload = () => {
+      setTimeout(spinWheel, 3000);
+    };
+  </script>
+</body>
+</html>
